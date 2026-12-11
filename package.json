@@ -1,0 +1,7 @@
+
+{
+"name": "sophia",
+"dependencies": {
+"@google/genai": "*"
+}
+}
