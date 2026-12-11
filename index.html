@@ -1,0 +1,32 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sofia AI</title>
+</head>
+<body>
+    <h1>Sofia</h1>
+    <input type="text" id="userInput" placeholder="कुछ पूछें...">
+    <button onclick="sendMessage()">भेजें</button>
+    <div id="response-area"></div>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById('userInput').value;
+            const display = document.getElementById('response-area');
+            display.innerText = "सोच रही हूँ...";
+
+            try {
+                const res = await fetch('/api/index', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: input })
+                });
+                const data = await res.json();
+                display.innerText = data.reply || "कोई जवाब नहीं आया।";
+            } catch (err) {
+                display.innerText = "कनेक्शन में दिक्कत आई।";
+            }
+        }
+    </script>
+</body>
+</html>
